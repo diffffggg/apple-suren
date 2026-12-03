@@ -5,7 +5,6 @@ import {
   ArrowLeftRight,
   Check,
   Edit3,
-  ExternalLink,
   Instagram,
   Lock,
   LogOut,
@@ -133,14 +132,12 @@ const STATUS_BADGES = {
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
-  const [view, setView] = useState("store"); // store | admin
+  const [view, setView] = useState("store");
   const [session, setSession] = useState(null);
-
   const [products, setProducts] = useState([]);
   const [isDemo, setIsDemo] = useState(false);
   const [loading, setLoading] = useState(true);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-
   const [activeCategory, setActiveCategory] = useState("Все");
   const [buyModal, setBuyModal] = useState(null);
 
@@ -151,7 +148,6 @@ export default function App() {
         supabase.from("products").select("*").order("created_at", { ascending: false }),
         supabase.from("settings").select("*").limit(1).maybeSingle(),
       ]);
-
       if (prodData && prodData.length > 0) {
         setProducts(prodData);
         setIsDemo(false);
@@ -159,10 +155,7 @@ export default function App() {
         setProducts(DEMO_PRODUCTS);
         setIsDemo(true);
       }
-
-      if (setData) {
-        setSettings({ ...DEFAULT_SETTINGS, ...setData });
-      }
+      if (setData) setSettings({ ...DEFAULT_SETTINGS, ...setData });
     } catch {
       setProducts(DEMO_PRODUCTS);
       setIsDemo(true);
@@ -174,16 +167,12 @@ export default function App() {
   useEffect(() => {
     loadData();
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, sess) => {
-      setSession(sess);
-    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_e, sess) => setSession(sess));
     return () => listener.subscription.unsubscribe();
   }, []);
 
   const filteredProducts =
-    activeCategory === "Все"
-      ? products
-      : products.filter((p) => p.category === activeCategory);
+    activeCategory === "Все" ? products : products.filter((p) => p.category === activeCategory);
 
   const buildOrderLinks = (item) => {
     const parts = [item.title];
@@ -222,40 +211,29 @@ export default function App() {
         {showIntro && <Intro3D key="intro" onDone={() => setShowIntro(false)} />}
       </AnimatePresence>
 
-      {/* Стеклянный хедер */}
       <header className="glass sticky top-0 z-40 border-b border-black/5">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
           <a href="#top" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
             <Smartphone className="h-5 w-5 text-[#0071E3]" />
             <span>{settings.shop_name}</span>
           </a>
-
           <nav className="hidden items-center gap-6 text-sm text-[#86868B] md:flex">
             <a href="#catalog" className="transition hover:text-[#1D1D1F]">Каталог</a>
             <a href="#advantages" className="transition hover:text-[#1D1D1F]">Преимущества</a>
             <a href="#contacts" className="transition hover:text-[#1D1D1F]">Контакты</a>
           </nav>
-
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setShowIntro(true)}
               className="flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1.5 text-xs font-medium text-[#1D1D1F] transition hover:bg-black/10"
-              title="Повторить 3D-анимацию"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">3D-интро</span>
             </button>
             <button
               type="button"
-              onClick={() =>
-                setBuyModal({
-                  title: "Консультация по подбору устройства",
-                  color: "",
-                  storage: "",
-                  price: 0,
-                })
-              }
+              onClick={() => setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })}
               className="rounded-full bg-[#0071E3] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0077ED] sm:text-sm"
             >
               Написать
@@ -264,52 +242,36 @@ export default function App() {
         </div>
       </header>
 
-      {/* Главный экран */}
       <section id="top" className="mx-auto max-w-6xl px-4 pb-10 pt-12 text-center sm:px-6 sm:pt-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <span className="inline-block rounded-full bg-[#F5F5F7] px-3.5 py-1 text-xs font-medium text-[#86868B]">
             Оригинальная техника Apple и Samsung
           </span>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-[#1D1D1F] sm:text-6xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
             {settings.shop_name}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-[#86868B] sm:text-xl">
             Новые запечатанные устройства с проверкой по серийному номеру и IMEI до оплаты. Привезем любую модель за 1 день.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                        <a
-              href="#catalog"
-              className="rounded-full bg-[#0071E3] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#0077ED]"
-            >
+            <a href="#catalog" className="rounded-full bg-[#0071E3] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#0077ED]">
               Смотреть каталог
             </a>
-
-<button
-type="button"
-onClick={() =>
-setBuyModal({
-title: "Уточнить наличие модели",
-color: "",
-storage: "",
-price: 0,
-})
-}
-className="rounded-full bg-[#F5F5F7] px-7 py-3 text-sm font-medium text-[#1D1D1F] transition hover:bg-black/10"
->
+            <button
+              type="button"
+              onClick={() => setBuyModal({ title: "Уточнить наличие модели", color: "", storage: "", price: 0 })}
+              className="rounded-full bg-[#F5F5F7] px-7 py-3 text-sm font-medium text-[#1D1D1F] transition hover:bg-black/10"
+            >
+Используйте код с осторожностью.
 Задать вопрос
 
 
 </motion.div>
-{/* Каталог */}
 Каталог
 {isDemo && (
-Показаны демонстрационные карточки. Добавьте реальные товары в админ-панели внизу страницы.
+Показаны демо-карточки. Добавьте реальные товары в админ-панели внизу страницы.
 )}
-{/* Фильтр по 5 разделам */}
+
 
 {["Все", ...CATEGORIES].map((cat) => (
 <button
@@ -330,20 +292,15 @@ className={whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transiti
 
 ) : filteredProducts.length === 0 ? (
 
-В этом разделе пока нет товаров. Напишите нам в Telegram или WhatsApp — привезем нужную модель за 1 день.
+В этом разделе пока нет товаров. Напишите нам — привезем нужную модель за 1 день.
 
 ) : (
 
 {filteredProducts.map((product) => (
-<ProductCard
-key={product.id}
-product={product}
-onBuy={(selection) => setBuyModal(selection)}
-/>
+<ProductCard key={product.id} product={product} onBuy={(sel) => setBuyModal(sel)} />
 ))}
 
 )}
-{/* Bento-преимущества (без слова доставка и без гарантии) */}
 Почему покупают у нас
 
 
@@ -359,18 +316,13 @@ onBuy={(selection) => setBuyModal(selection)}
 Перенесём фото, контакты и чаты со старого смартфона и поможем настроить новый.
 Самовывоз из магазина
 Заберите покупку лично в нашем магазине после спокойной распаковки и проверки устройства.
-{/* Футер с контактами */}
-
-
-
 {settings.shop_name}
 {settings.address} • {settings.hours}
-<a
-href={tel:${(settings.phone || "").replace(/[^\d+]/g, "")}}
-className="mt-3 inline-flex items-center gap-2 text-lg font-semibold text-[#0071E3]"
->
+<a href={tel:${(settings.phone || "").replace(/[^\d+]/g, "")}} className="mt-3 inline-flex items-center gap-2 text-lg font-semibold text-[#0071E3]">
 
 {settings.phone}
+
+
 
 <a
 href={https://t.me{(settings.telegram || "Suren_700").replace("@", "")}}
@@ -397,9 +349,7 @@ Instagram*
 
 )}
 
-          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-black/5 pt-6 text-xs text-[#86868B] sm:flex-row sm:items-center">
-            <p>*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.</p>
-
+*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.
 <button
 type="button"
 onClick={() => setView("admin")}
@@ -410,7 +360,6 @@ className="inline-flex items-center gap-1.5 self-start text-[#86868B] transition
 
 
 
-{/* Нижняя стеклянная панель для смартфонов */}
 <div
 className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-between rounded-full px-3 py-2 shadow-lg md:hidden"
 style={{ marginBottom: "env(safe-area-inset-bottom)" }}
@@ -432,14 +381,10 @@ className={whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium ${ act
 
 <button
 type="button"
-onClick={() =>
-setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })
-}
+onClick={() => setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })}
 className="shrink-0 rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-medium text-white"
 >
 Чат
-
-{/* Модальное окно / нижняя шторка iOS покупки в 1 клик */}
 
 {buyModal && (
 <motion.div
@@ -458,9 +403,7 @@ className="w-full max-w-md rounded-t-[28px] bg-white p-6 shadow-2xl sm:rounded-[
 >
 
 
-
 Оформление в 1 клик
-
 {buyModal.title}
 {(buyModal.color || buyModal.storage) && (
 {[buyModal.color, buyModal.storage].filter(Boolean).join(" • ")}
@@ -513,14 +456,15 @@ className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-6 transit
 
 
 {product.category}
-<span className={rounded-full px-2.5 py-1 text-[11px] font-medium ${badge.cls}}>
-{badge.label}
+<span className={rounded-full px-2.5 py-1 text-[11px] font-medium ${badge.cls}}>{badge.label}
+
 
 {product.image_url ? (
 
 ) : (
 
 )}
+
 {product.title}
 {product.show_description && product.description && (
 {product.description}
@@ -561,6 +505,9 @@ className={rounded-xl px-3 py-1.5 text-xs font-medium transition ${ selectedStor
 
 
 )}
+
+
+
 Цена
 {formatPrice(finalPrice)} ₽
 <button
@@ -588,7 +535,6 @@ const [authError, setAuthError] = useState("");
 const [authLoading, setAuthLoading] = useState(false);
 const [tab, setTab] = useState("products");
 const [saving, setSaving] = useState(false);
-// Поля нового/редактируемого товара
 const [editId, setEditId] = useState(null);
 const [title, setTitle] = useState("");
 const [category, setCategory] = useState(CATEGORIES[0]);
@@ -599,38 +545,24 @@ const [storagesText, setStoragesText] = useState("256 ГБ:0, 512 ГБ:15000");
 const [description, setDescription] = useState("");
 const [showDescription, setShowDescription] = useState(true);
 const [stockStatus, setStockStatus] = useState("in_stock");
-// Контакты
 const [shopForm, setShopForm] = useState(settings);
-useEffect(() => {
-setShopForm(settings);
-}, [settings]);
+useEffect(() => setShopForm(settings), [settings]);
 const handleLogin = async (e) => {
 e.preventDefault();
 setAuthLoading(true);
 setAuthError("");
-const { error } = await supabase.auth.signInWithPassword({
-email: email.trim(),
-password,
-});
+const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
 if (error) setAuthError("Неверный email или пароль");
 setAuthLoading(false);
 };
 const parseColors = (raw) =>
-raw
-.split(",")
-.map((part) => part.trim())
-.filter(Boolean)
-.map((part) => {
-const [name, hex, delta] = part.split(":").map((s) => s.trim());
+raw.split(",").map((p) => p.trim()).filter(Boolean).map((p) => {
+const [name, hex, delta] = p.split(":").map((s) => s.trim());
 return { name: name || "Standard", hex: hex || "#1D1D1F", delta: Number(delta) || 0 };
 });
 const parseStorages = (raw) =>
-raw
-.split(",")
-.map((part) => part.trim())
-.filter(Boolean)
-.map((part) => {
-const [size, delta] = part.split(":").map((s) => s.trim());
+raw.split(",").map((p) => p.trim()).filter(Boolean).map((p) => {
+const [size, delta] = p.split(":").map((s) => s.trim());
 return { size, delta: Number(delta) || 0 };
 });
 const resetForm = () => {
@@ -651,12 +583,8 @@ setTitle(p.title);
 setCategory(p.category || CATEGORIES[0]);
 setBasePrice(String(p.base_price || ""));
 setImageUrl(p.image_url || "");
-setColorsText(
-(p.colors || []).map((c) => ${c.name}:${c.hex}:${c.delta || 0}).join(", ")
-);
-setStoragesText(
-(p.storages || []).map((s) => ${s.size}:${s.delta || 0}).join(", ")
-);
+setColorsText((p.colors || []).map((c) => ${c.name}:${c.hex}:${c.delta || 0}).join(", "));
+setStoragesText((p.storages || []).map((s) => ${s.size}:${s.delta || 0}).join(", "));
 setDescription(p.description || "");
 setShowDescription(Boolean(p.show_description));
 setStockStatus(p.stock_status || "in_stock");
@@ -677,11 +605,8 @@ description: description.trim(),
 show_description: showDescription,
 stock_status: stockStatus,
 };
-if (editId) {
-await supabase.from("products").update(payload).eq("id", editId);
-} else {
-await supabase.from("products").insert([payload]);
-}
+if (editId) await supabase.from("products").update(payload).eq("id", editId);
+else await supabase.from("products").insert([payload]);
 resetForm();
 await onRefresh();
 setSaving(false);
@@ -699,11 +624,8 @@ const saveSettings = async (e) => {
 e.preventDefault();
 setSaving(true);
 const { data: existing } = await supabase.from("settings").select("id").limit(1).maybeSingle();
-if (existing?.id) {
-await supabase.from("settings").update(shopForm).eq("id", existing.id);
-} else {
-await supabase.from("settings").insert([shopForm]);
-}
+if (existing?.id) await supabase.from("settings").update(shopForm).eq("id", existing.id);
+else await supabase.from("settings").insert([shopForm]);
 await onRefresh();
 setSaving(false);
 alert("Контакты сохранены!");
@@ -730,8 +652,12 @@ value={password}
 onChange={(e) => setPassword(e.target.value)}
 className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
 />
+
 {authError && {authError}}
+
 {authLoading ? "Входим..." : "Войти"}
+
+
 ← Вернуться на сайт
 
 
@@ -742,11 +668,7 @@ return (
 ← На сайт
 
 Админ-панель
-<button
-type="button"
-onClick={() => supabase.auth.signOut()}
-className="inline-flex items-center gap-1 text-xs text-[#86868B] hover:text-red-600"
->
+<button type="button" onClick={() => supabase.auth.signOut()} className="inline-flex items-center gap-1 text-xs text-[#86868B] hover:text-red-600">
 
 Выйти
 
@@ -754,14 +676,14 @@ className="inline-flex items-center gap-1 text-xs text-[#86868B] hover:text-red-
 <button
 type="button"
 onClick={() => setTab("products")}
-className={h-11 rounded-xl text-sm font-medium transition ${ tab === "products" ? "bg-white text-[#1D1D1F] shadow-sm" : "text-[#86868B]" }}
+className={h-11 rounded-xl text-sm font-medium transition ${tab === "products" ? "bg-white text-[#1D1D1F] shadow-sm" : "text-[#86868B]"}}
 >
 Товары ({products.length})
 
 <button
 type="button"
 onClick={() => setTab("contacts")}
-className={h-11 rounded-xl text-sm font-medium transition ${ tab === "contacts" ? "bg-white text-[#1D1D1F] shadow-sm" : "text-[#86868B]" }}
+className={h-11 rounded-xl text-sm font-medium transition ${tab === "contacts" ? "bg-white text-[#1D1D1F] shadow-sm" : "text-[#86868B]"}}
 >
 Контакты магазина
 
@@ -769,14 +691,12 @@ className={h-11 rounded-xl text-sm font-medium transition ${ tab === "contacts" 
 
 
 
-
 {editId ? "Редактировать товар" : "Добавить новый товар"}
-
 {editId && (
-
 Отмена
-
 )}
+
+
 <input
 type="text"
 required
@@ -790,14 +710,12 @@ value={category}
 onChange={(e) => setCategory(e.target.value)}
 className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-[#0071E3]"
 >
-{CATEGORIES.map((c) => (
-{c}
-))}
+{CATEGORIES.map((c) => {c})}
 
 <input
 type="number"
 required
-placeholder="Базовая цена в ₽ (например, 99990)"
+placeholder="Базовая цена в ₽"
 value={basePrice}
 onChange={(e) => setBasePrice(e.target.value)}
 className="h-12 rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
@@ -811,6 +729,7 @@ className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline
 Под заказ (привезем за 1 день)
 Нет в наличии
 
+
 <input
 type="url"
 placeholder="Ссылка на фото товара (https://...)"
@@ -820,14 +739,14 @@ className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-n
 />
 <input
 type="text"
-placeholder="Цвета (формат: Black:#1D1D1F:0, Silver:#D1D1D6:2000) — необязательно"
+placeholder="Цвета (формат: Black:#1D1D1F:0, Silver:#D1D1D6:2000)"
 value={colorsText}
 onChange={(e) => setColorsText(e.target.value)}
 className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
 />
 <input
 type="text"
-placeholder="Память (формат: 256 ГБ:0, 512 ГБ:15000) — оставьте пустым для чехлов/зарядок"
+placeholder="Память (формат: 256 ГБ:0, 512 ГБ:15000)"
 value={storagesText}
 onChange={(e) => setStoragesText(e.target.value)}
 className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
@@ -841,8 +760,6 @@ className="w-full rounded-2xl border border-black/10 p-4 text-sm outline-none fo
 />
 {editId ?  : }
 {saving ? "Сохраняем..." : editId ? "Сохранить изменения" : "Добавить в каталог"}
-
-{/* Список товаров в админке */}
 
 {products.map((p) => (
 
@@ -869,20 +786,12 @@ className="h-9 rounded-xl border border-black/10 bg-white px-2.5 text-xs"
 Нет в наличии
 
 
-<button
-type="button"
-onClick={() => startEdit(p)}
-className="rounded-xl bg-[#F5F5F7] p-2.5 text-[#1D1D1F] hover:bg-black/10"
-title="Редактировать"
->
 
 
-<button
-type="button"
-onClick={() => deleteProduct(p.id)}
-className="rounded-xl bg-red-500/10 p-2.5 text-red-600 hover:bg-red-500/20"
-title="Удалить"
->
+<button type="button" onClick={() => startEdit(p)} className="rounded-xl bg-[#F5F5F7] p-2.5 text-[#1D1D1F] hover:bg-black/10">
+
+
+<button type="button" onClick={() => deleteProduct(p.id)} className="rounded-xl bg-red-500/10 p-2.5 text-red-600 hover:bg-red-500/20">
 
 
 
