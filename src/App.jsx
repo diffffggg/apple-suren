@@ -292,6 +292,9 @@ export default function App() {
                 {cat}
               </button>
             ))}
+                      </div>
+        </div>
+
 {loading ? (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
@@ -497,7 +500,6 @@ export default function App() {
                   href={buildOrderLinks(buyModal).tg}
                   target="_blank"
                   rel="noreferrer"
-Используйте код с осторожностью.
 className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0071E3] text-sm font-semibold text-white transition hover:bg-[#0077ED]"
 >
 
