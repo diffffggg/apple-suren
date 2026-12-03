@@ -281,12 +281,12 @@ export default function App() {
             Новые запечатанные устройства с проверкой по серийному номеру и IMEI до оплаты. Привезем любую модель за 1 день.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
+                        <a
               href="#catalog"
-Используйте код с осторожностью.
-className="rounded-full bg-[#0071E3] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#0077ED]"
->
-Смотреть каталог
+              className="rounded-full bg-[#0071E3] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#0077ED]"
+            >
+              Смотреть каталог
+            </a>
 
 <button
 type="button"
@@ -397,7 +397,9 @@ Instagram*
 
 )}
 
-*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.
+          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-black/5 pt-6 text-xs text-[#86868B] sm:flex-row sm:items-center">
+            <p>*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.</p>
+
 <button
 type="button"
 onClick={() => setView("admin")}
