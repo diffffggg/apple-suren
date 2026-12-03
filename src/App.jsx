@@ -261,24 +261,40 @@ export default function App() {
               type="button"
               onClick={() => setBuyModal({ title: "Уточнить наличие модели", color: "", storage: "", price: 0 })}
               className="rounded-full bg-[#F5F5F7] px-7 py-3 text-sm font-medium text-[#1D1D1F] transition hover:bg-black/10"
+          
             >
-Используйте код с осторожностью.
-Задать вопрос
+              Задать вопрос
+            </button>
+          </div>
+        </motion.div>
+      </section>
 
+      <section id="catalog" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Каталог</h2>
+            {isDemo && (
+              <p className="mt-1 text-xs text-[#86868B]">
+                Показаны демо-карточки. Добавьте реальные товары в админ-панели внизу страницы.
+              </p>
+            )}
+          </div>
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+            {["Все", ...CATEGORIES].map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${
+                  activeCategory === cat ? "bg-[#1D1D1F] text-white" : "bg-[#F5F5F7] text-[#1D1D1F] hover:bg-black/10"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
 
-</motion.div>
-Каталог
-{isDemo && (
-Показаны демо-карточки. Добавьте реальные товары в админ-панели внизу страницы.
-)}
-
-
-{["Все", ...CATEGORIES].map((cat) => (
-<button
-key={cat}
-type="button"
-onClick={() => setActiveCategory(cat)}
-className={whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${ activeCategory === cat ? "bg-[#1D1D1F] text-white" : "bg-[#F5F5F7] text-[#1D1D1F] hover:bg-black/10" }}
 >
 {cat}
 
