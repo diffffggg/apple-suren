@@ -292,150 +292,215 @@ export default function App() {
                 {cat}
               </button>
             ))}
+{loading ? (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="h-96 animate-pulse rounded-[28px] bg-[#F5F5F7]" />
+            ))}
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="mt-8 rounded-[28px] bg-[#F5F5F7] p-12 text-center text-sm text-[#86868B]">
+            В этом разделе пока нет товаров. Напишите нам — привезем нужную модель за 1 день.
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} onBuy={(sel) => setBuyModal(sel)} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section id="advantages" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Почему покупают у нас</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-12">
+          <div className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 md:col-span-7 md:p-9">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
+              <ShieldCheck className="h-6 w-6 text-[#0071E3]" />
+            </span>
+            <div className="mt-8">
+              <h3 className="text-xl font-semibold sm:text-2xl">100% оригинал с проверкой по серийному номеру</h3>
+              <p className="mt-2 text-sm text-[#86868B] sm:text-base">
+                Сверяем серийный номер и IMEI на официальных сервисах Apple и Samsung при вас, до оплаты.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 md:col-span-5 md:p-9">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
+              <Zap className="h-6 w-6 text-[#0071E3]" />
+            </span>
+            <div className="mt-8">
+              <h3 className="text-xl font-semibold sm:text-2xl">Привезем любую модель за 1 день</h3>
+              <p className="mt-2 text-sm text-[#86868B] sm:text-base">
+                Нужного цвета или объема памяти нет в наличии — привезем под заказ уже завтра.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 md:col-span-5 md:p-9">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
+              <ArrowLeftRight className="h-6 w-6 text-[#0071E3]" />
+            </span>
+            <div className="mt-8">
+              <h3 className="text-xl font-semibold sm:text-2xl">Помощь с настройкой и переносом данных</h3>
+              <p className="mt-2 text-sm text-[#86868B] sm:text-base">
+                Перенесём фото, контакты и чаты со старого смартфона и поможем настроить новый.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 md:col-span-7 md:p-9">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
+              <MapPin className="h-6 w-6 text-[#0071E3]" />
+            </span>
+            <div className="mt-8">
+              <h3 className="text-xl font-semibold sm:text-2xl">Самовывоз из магазина</h3>
+              <p className="mt-2 text-sm text-[#86868B] sm:text-base">
+                Заберите покупку лично в нашем магазине после спокойной распаковки и проверки устройства.
+              </p>
+            </div>
           </div>
         </div>
+      </section>
 
+      <footer id="contacts" className="border-t border-black/5 bg-[#F5F5F7] px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+            <div>
+              <p className="text-xl font-semibold">{settings.shop_name}</p>
+              <p className="mt-1 text-sm text-[#86868B]">{settings.address} • {settings.hours}</p>
+              <a href={`tel:${(settings.phone || "").replace(/[^\d+]/g, "")}`} className="mt-3 inline-flex items-center gap-2 text-lg font-semibold text-[#0071E3]">
+                <Phone className="h-4 w-4" />
+                {settings.phone}
+              </a>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`https://t.me{(settings.telegram || "Suren_700").replace("@", "")}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ED]"
+              >
+                <Send className="h-4 w-4" />
+                Telegram
+              </a>
+              <a
+                href={`https://wa.me{(settings.whatsapp || "79180349959").replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
+              {settings.instagram && (
+                <a
+                  href={settings.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#1D1D1F] shadow-sm transition hover:bg-black/5"
+                >
+                  <Instagram className="h-4 w-4" />
+                  Instagram*
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col justify-between gap-4 border-t border-black/5 pt-6 text-xs text-[#86868B] sm:flex-row sm:items-center">
+            <p>*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.</p>
+            <button
+              type="button"
+              onClick={() => setView("admin")}
+              className="inline-flex items-center gap-1.5 self-start text-[#86868B] transition hover:text-[#1D1D1F] sm:self-auto"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              Панель управления
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <div
+        className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-between rounded-full px-3 py-2 shadow-lg md:hidden"
+        style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+      >
+        <div className="no-scrollbar flex gap-1 overflow-x-auto pr-2">
+          {["Все", ...CATEGORIES].map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => {
+                setActiveCategory(cat);
+                document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium ${
+                activeCategory === cat ? "bg-[#1D1D1F] text-white" : "text-[#1D1D1F]"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })}
+          className="shrink-0 rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-medium text-white"
+        >
+          Чат
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {buyModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setBuyModal(null)}
+            className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          >
+            <motion.div
+              initial={{ y: 80, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 80, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-md rounded-t-[28px] bg-white p-6 shadow-2xl sm:rounded-[28px]"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-xs font-medium uppercase tracking-wider text-[#86868B]">Оформление в 1 клик</span>
+                  <h3 className="mt-1 text-xl font-semibold">{buyModal.title}</h3>
+                  {(buyModal.color || buyModal.storage) && (
+                    <p className="mt-1 text-sm text-[#86868B]">
+                      {[buyModal.color, buyModal.storage].filter(Boolean).join(" • ")}
+                    </p>
+                  )}
+                  {buyModal.price > 0 && (
+                    <p className="mt-2 text-2xl font-semibold">{formatPrice(buyModal.price)} ₽</p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBuyModal(null)}
+                  className="rounded-full bg-[#F5F5F7] p-2 text-[#86868B] hover:text-[#1D1D1F]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <p className="mt-4 text-sm text-[#86868B]">
+                Выберите удобный мессенджер — модель и параметры подставятся в сообщение автоматически:
+              </p>
+              <div className="mt-5 grid gap-3">
+                <a
+                  href={buildOrderLinks(buyModal).tg}
+                  target="_blank"
+                  rel="noreferrer"
+Используйте код с осторожностью.
+className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0071E3] text-sm font-semibold text-white transition hover:bg-[#0077ED]"
 >
-{cat}
 
-))}
-
-{loading ? (
-
-{[1, 2, 3].map((n) => (
-
-))}
-
-) : filteredProducts.length === 0 ? (
-
-В этом разделе пока нет товаров. Напишите нам — привезем нужную модель за 1 день.
-
-) : (
-
-{filteredProducts.map((product) => (
-<ProductCard key={product.id} product={product} onBuy={(sel) => setBuyModal(sel)} />
-))}
-
-)}
-Почему покупают у нас
-
-
-
-
-
-
-100% оригинал с проверкой по серийному номеру
-Сверяем серийный номер и IMEI на официальных сервисах Apple и Samsung при вас, до оплаты.
-Привезем любую модель за 1 день
-Нужного цвета или объема памяти нет в наличии — привезем под заказ уже завтра.
-Помощь с настройкой и переносом данных
-Перенесём фото, контакты и чаты со старого смартфона и поможем настроить новый.
-Самовывоз из магазина
-Заберите покупку лично в нашем магазине после спокойной распаковки и проверки устройства.
-{settings.shop_name}
-{settings.address} • {settings.hours}
-<a href={tel:${(settings.phone || "").replace(/[^\d+]/g, "")}} className="mt-3 inline-flex items-center gap-2 text-lg font-semibold text-[#0071E3]">
-
-{settings.phone}
-
-
-
-<a
-href={https://t.me{(settings.telegram || "Suren_700").replace("@", "")}}
-target="_blank"
-rel="noreferrer"
-className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ED]"
->
-
-Telegram
-
-<a
-href={https://wa.me{(settings.whatsapp || "79180349959").replace(/\D/g, "")}}
-target="_blank"
-rel="noreferrer"
-className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
->
-
-WhatsApp
-
-{settings.instagram && (
-
-
-Instagram*
-
-)}
-
-*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.
-<button
-type="button"
-onClick={() => setView("admin")}
-className="inline-flex items-center gap-1.5 self-start text-[#86868B] transition hover:text-[#1D1D1F] sm:self-auto"
->
-
-Панель управления
-
-
-
-<div
-className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-between rounded-full px-3 py-2 shadow-lg md:hidden"
-style={{ marginBottom: "env(safe-area-inset-bottom)" }}
->
-
-{["Все", ...CATEGORIES].map((cat) => (
-<button
-key={cat}
-type="button"
-onClick={() => {
-setActiveCategory(cat);
-document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
-}}
-className={whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium ${ activeCategory === cat ? "bg-[#1D1D1F] text-white" : "text-[#1D1D1F]" }}
->
-{cat}
-
-))}
-
-<button
-type="button"
-onClick={() => setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })}
-className="shrink-0 rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-medium text-white"
->
-Чат
-
-{buyModal && (
-<motion.div
-initial={{ opacity: 0 }}
-animate={{ opacity: 1 }}
-exit={{ opacity: 0 }}
-onClick={() => setBuyModal(null)}
-className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
->
-<motion.div
-initial={{ y: 80, opacity: 0 }}
-animate={{ y: 0, opacity: 1 }}
-exit={{ y: 80, opacity: 0 }}
-onClick={(e) => e.stopPropagation()}
-className="w-full max-w-md rounded-t-[28px] bg-white p-6 shadow-2xl sm:rounded-[28px]"
->
-
-
-Оформление в 1 клик
-{buyModal.title}
-{(buyModal.color || buyModal.storage) && (
-{[buyModal.color, buyModal.storage].filter(Boolean).join(" • ")}
-)}
-{buyModal.price > 0 && (
-{formatPrice(buyModal.price)} ₽
-)}
-
-<button
-type="button"
-onClick={() => setBuyModal(null)}
-className="rounded-full bg-[#F5F5F7] p-2 text-[#86868B] hover:text-[#1D1D1F]"
->
-
-
-Выберите удобный мессенджер — модель и параметры подставятся в сообщение автоматически:
 Написать в Telegram
 
 
@@ -542,306 +607,5 @@ className="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white 
 
 
 </motion.article>
-);
-}
-function AdminPanel({ session, products, settings, onBack, onRefresh }) {
-const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
-const [authError, setAuthError] = useState("");
-const [authLoading, setAuthLoading] = useState(false);
-const [tab, setTab] = useState("products");
-const [saving, setSaving] = useState(false);
-const [editId, setEditId] = useState(null);
-const [title, setTitle] = useState("");
-const [category, setCategory] = useState(CATEGORIES[0]);
-const [basePrice, setBasePrice] = useState("");
-const [imageUrl, setImageUrl] = useState("");
-const [colorsText, setColorsText] = useState("Natural Titanium:#C2BCB2:0, Black:#1D1D1F:0");
-const [storagesText, setStoragesText] = useState("256 ГБ:0, 512 ГБ:15000");
-const [description, setDescription] = useState("");
-const [showDescription, setShowDescription] = useState(true);
-const [stockStatus, setStockStatus] = useState("in_stock");
-const [shopForm, setShopForm] = useState(settings);
-useEffect(() => setShopForm(settings), [settings]);
-const handleLogin = async (e) => {
-e.preventDefault();
-setAuthLoading(true);
-setAuthError("");
-const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-if (error) setAuthError("Неверный email или пароль");
-setAuthLoading(false);
-};
-const parseColors = (raw) =>
-raw.split(",").map((p) => p.trim()).filter(Boolean).map((p) => {
-const [name, hex, delta] = p.split(":").map((s) => s.trim());
-return { name: name || "Standard", hex: hex || "#1D1D1F", delta: Number(delta) || 0 };
-});
-const parseStorages = (raw) =>
-raw.split(",").map((p) => p.trim()).filter(Boolean).map((p) => {
-const [size, delta] = p.split(":").map((s) => s.trim());
-return { size, delta: Number(delta) || 0 };
-});
-const resetForm = () => {
-setEditId(null);
-setTitle("");
-setCategory(CATEGORIES[0]);
-setBasePrice("");
-setImageUrl("");
-setColorsText("");
-setStoragesText("");
-setDescription("");
-setShowDescription(true);
-setStockStatus("in_stock");
-};
-const startEdit = (p) => {
-setEditId(p.id);
-setTitle(p.title);
-setCategory(p.category || CATEGORIES[0]);
-setBasePrice(String(p.base_price || ""));
-setImageUrl(p.image_url || "");
-setColorsText((p.colors || []).map((c) => ${c.name}:${c.hex}:${c.delta || 0}).join(", "));
-setStoragesText((p.storages || []).map((s) => ${s.size}:${s.delta || 0}).join(", "));
-setDescription(p.description || "");
-setShowDescription(Boolean(p.show_description));
-setStockStatus(p.stock_status || "in_stock");
-window.scrollTo({ top: 0, behavior: "smooth" });
-};
-const saveProduct = async (e) => {
-e.preventDefault();
-if (!title.trim() || !basePrice) return;
-setSaving(true);
-const payload = {
-title: title.trim(),
-category,
-base_price: Number(basePrice),
-image_url: imageUrl.trim(),
-colors: parseColors(colorsText),
-storages: parseStorages(storagesText),
-description: description.trim(),
-show_description: showDescription,
-stock_status: stockStatus,
-};
-if (editId) await supabase.from("products").update(payload).eq("id", editId);
-else await supabase.from("products").insert([payload]);
-resetForm();
-await onRefresh();
-setSaving(false);
-};
-const quickUpdateProduct = async (id, patch) => {
-await supabase.from("products").update(patch).eq("id", id);
-await onRefresh();
-};
-const deleteProduct = async (id) => {
-if (!window.confirm("Удалить этот товар?")) return;
-await supabase.from("products").delete().eq("id", id);
-await onRefresh();
-};
-const saveSettings = async (e) => {
-e.preventDefault();
-setSaving(true);
-const { data: existing } = await supabase.from("settings").select("id").limit(1).maybeSingle();
-if (existing?.id) await supabase.from("settings").update(shopForm).eq("id", existing.id);
-else await supabase.from("settings").insert([shopForm]);
-await onRefresh();
-setSaving(false);
-alert("Контакты сохранены!");
-};
-if (!session) {
-return (
-
-
-Вход в админ-панель
-{settings.shop_name}
-<input
-type="email"
-required
-placeholder="Email администратора"
-value={email}
-onChange={(e) => setEmail(e.target.value)}
-className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-<input
-type="password"
-required
-placeholder="Пароль"
-value={password}
-onChange={(e) => setPassword(e.target.value)}
-className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-
-{authError && {authError}}
-
-{authLoading ? "Входим..." : "Войти"}
-
-
-← Вернуться на сайт
-
-
-
-);
-}
-return (
-← На сайт
-
-Админ-панель
-<button type="button" onClick={() => supabase.auth.signOut()} className="inline-flex items-center gap-1 text-xs text-[#86868B] hover:text-red-600">
-
-Выйти
-
-
-<button
-type="button"
-onClick={() => setTab("products")}
-className={h-11 rounded-xl text-sm font-medium transition ${tab === "products" ? "bg-white text-[#1D1D1F] shadow-sm" : "text-[#86868B]"}}
->
-Товары ({products.length})
-
-<button
-type="button"
-onClick={() => setTab("contacts")}
-className={h-11 rounded-xl text-sm font-medium transition ${tab === "contacts" ? "bg-white text-[#1D1D1F] shadow-sm" : "text-[#86868B]"}}
->
-Контакты магазина
-
-{tab === "products" ? (
-
-
-
-{editId ? "Редактировать товар" : "Добавить новый товар"}
-{editId && (
-Отмена
-)}
-
-
-<input
-type="text"
-required
-placeholder="Название (например, iPhone 16 Pro)"
-value={title}
-onChange={(e) => setTitle(e.target.value)}
-className="h-12 rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-<select
-value={category}
-onChange={(e) => setCategory(e.target.value)}
-className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-[#0071E3]"
->
-{CATEGORIES.map((c) => {c})}
-
-<input
-type="number"
-required
-placeholder="Базовая цена в ₽"
-value={basePrice}
-onChange={(e) => setBasePrice(e.target.value)}
-className="h-12 rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-<select
-value={stockStatus}
-onChange={(e) => setStockStatus(e.target.value)}
-className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-[#0071E3]"
->
-В наличии
-Под заказ (привезем за 1 день)
-Нет в наличии
-
-
-<input
-type="url"
-placeholder="Ссылка на фото товара (https://...)"
-value={imageUrl}
-onChange={(e) => setImageUrl(e.target.value)}
-className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-<input
-type="text"
-placeholder="Цвета (формат: Black:#1D1D1F:0, Silver:#D1D1D6:2000)"
-value={colorsText}
-onChange={(e) => setColorsText(e.target.value)}
-className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-<input
-type="text"
-placeholder="Память (формат: 256 ГБ:0, 512 ГБ:15000)"
-value={storagesText}
-onChange={(e) => setStoragesText(e.target.value)}
-className="h-12 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-<textarea
-rows={2}
-placeholder="Описание товара (необязательно)"
-value={description}
-onChange={(e) => setDescription(e.target.value)}
-className="w-full rounded-2xl border border-black/10 p-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-{editId ?  : }
-{saving ? "Сохраняем..." : editId ? "Сохранить изменения" : "Добавить в каталог"}
-
-{products.map((p) => (
-
-
-{p.category}
-{p.title}
-
-<input
-type="number"
-defaultValue={p.base_price}
-onBlur={(e) => {
-const val = Number(e.target.value);
-if (val && val !== p.base_price) quickUpdateProduct(p.id, { base_price: val });
-}}
-className="h-9 w-28 rounded-xl border border-black/10 px-2.5 text-sm font-medium"
-/>
-<select
-value={p.stock_status}
-onChange={(e) => quickUpdateProduct(p.id, { stock_status: e.target.value })}
-className="h-9 rounded-xl border border-black/10 bg-white px-2.5 text-xs"
->
-В наличии
-Под заказ (1 день)
-Нет в наличии
-
-
-
-
-<button type="button" onClick={() => startEdit(p)} className="rounded-xl bg-[#F5F5F7] p-2.5 text-[#1D1D1F] hover:bg-black/10">
-
-
-<button type="button" onClick={() => deleteProduct(p.id)} className="rounded-xl bg-red-500/10 p-2.5 text-red-600 hover:bg-red-500/20">
-
-
-
-
-))}
-
-
-) : (
-
-Контакты и данные магазина
-{[
-["shop_name", "Название магазина"],
-["phone", "Телефон для звонков"],
-["telegram", "Telegram (без @, например Suren_700)"],
-["whatsapp", "WhatsApp (только цифры, например 79180349959)"],
-["instagram", "Ссылка на Instagram"],
-["address", "Адрес / точка самовывоза"],
-["hours", "Режим работы"],
-].map(([key, label]) => (
-{label}
-<input
-type="text"
-value={shopForm[key] || ""}
-onChange={(e) => setShopForm({ ...shopForm, [key]: e.target.value })}
-className="mt-1 h-11 w-full rounded-2xl border border-black/10 px-4 text-sm outline-none focus:border-[#0071E3]"
-/>
-
-))}
-
-{saving ? "Сохраняем..." : "Сохранить контакты"}
-
-
-)}
-
-
 );
 }
