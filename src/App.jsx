@@ -3,24 +3,20 @@ import { createClient } from "@supabase/supabase-js";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeftRight,
-  Check,
-  Edit3,
   Instagram,
   Lock,
-  LogOut,
   MapPin,
   MessageCircle,
   Phone,
-  Plus,
   RotateCcw,
   Send,
   ShieldCheck,
   Smartphone,
-  Trash2,
   X,
   Zap,
 } from "lucide-react";
 import { Intro3D } from "./Intro3D.jsx";
+import { AdminPanel } from "./AdminPanel.jsx";
 
 const SUPABASE_URL = "https://supabase.co";
 const SUPABASE_KEY = "sb_publishable_bdtwJxILGY_faWX636qitg_6-CH1noR";
@@ -93,33 +89,6 @@ const DEMO_PRODUCTS = [
     stock_status: "in_stock",
     image_url: "https://cdn-apple.com",
   },
-  {
-    id: "demo-4",
-    title: "Чехол MagSafe Silicone Case",
-    category: "Чехлы",
-    base_price: 3990,
-    colors: [
-      { name: "Black", hex: "#1D1D1F", delta: 0 },
-      { name: "Storm Blue", hex: "#3A506B", delta: 0 },
-    ],
-    storages: [],
-    description: "",
-    show_description: false,
-    stock_status: "in_stock",
-    image_url: "https://cdn-apple.com",
-  },
-  {
-    id: "demo-5",
-    title: "Адаптер питания Apple 20W USB-C",
-    category: "Зарядные устройства",
-    base_price: 2490,
-    colors: [{ name: "White", hex: "#F5F5F7", delta: 0 }],
-    storages: [],
-    description: "Оригинальный блок быстрой зарядки.",
-    show_description: true,
-    stock_status: "pre_order",
-    image_url: "https://cdn-apple.com",
-  },
 ];
 
 const formatPrice = (num) => new Intl.NumberFormat("ru-RU").format(Number(num) || 0);
@@ -129,7 +98,6 @@ const STATUS_BADGES = {
   pre_order: { label: "Под заказ (привезем за 1 день)", cls: "bg-amber-500/10 text-amber-700" },
   out_of_stock: { label: "Нет в наличии", cls: "bg-zinc-500/10 text-zinc-600" },
 };
-
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
   const [view, setView] = useState("store");
@@ -261,7 +229,6 @@ export default function App() {
               type="button"
               onClick={() => setBuyModal({ title: "Уточнить наличие модели", color: "", storage: "", price: 0 })}
               className="rounded-full bg-[#F5F5F7] px-7 py-3 text-sm font-medium text-[#1D1D1F] transition hover:bg-black/10"
-          
             >
               Задать вопрос
             </button>
@@ -292,10 +259,9 @@ export default function App() {
                 {cat}
               </button>
             ))}
-                      </div>
+          </div>
         </div>
-
-{loading ? (
+        {loading ? (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
               <div key={n} className="h-96 animate-pulse rounded-[28px] bg-[#F5F5F7]" />
@@ -366,7 +332,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
       <footer id="contacts" className="border-t border-black/5 bg-[#F5F5F7] px-4 py-12 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
@@ -379,45 +344,25 @@ export default function App() {
               </a>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
-                href={`https://t.me{(settings.telegram || "Suren_700").replace("@", "")}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ED]"
-              >
+              <a href={`https://t.me{(settings.telegram || "Suren_700").replace("@", "")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ED]">
                 <Send className="h-4 w-4" />
                 Telegram
               </a>
-              <a
-                href={`https://wa.me{(settings.whatsapp || "79180349959").replace(/\D/g, "")}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
-              >
+              <a href={`https://wa.me{(settings.whatsapp || "79180349959").replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90">
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
               </a>
               {settings.instagram && (
-                <a
-                  href={settings.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#1D1D1F] shadow-sm transition hover:bg-black/5"
-                >
+                <a href={settings.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#1D1D1F] shadow-sm transition hover:bg-black/5">
                   <Instagram className="h-4 w-4" />
                   Instagram*
                 </a>
               )}
             </div>
           </div>
-
           <div className="mt-8 flex flex-col justify-between gap-4 border-t border-black/5 pt-6 text-xs text-[#86868B] sm:flex-row sm:items-center">
             <p>*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной на территории РФ.</p>
-            <button
-              type="button"
-              onClick={() => setView("admin")}
-              className="inline-flex items-center gap-1.5 self-start text-[#86868B] transition hover:text-[#1D1D1F] sm:self-auto"
-            >
+            <button type="button" onClick={() => setView("admin")} className="inline-flex items-center gap-1.5 self-start text-[#86868B] transition hover:text-[#1D1D1F] sm:self-auto">
               <Lock className="h-3.5 w-3.5" />
               Панель управления
             </button>
@@ -425,189 +370,99 @@ export default function App() {
         </div>
       </footer>
 
-      <div
-        className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-between rounded-full px-3 py-2 shadow-lg md:hidden"
-        style={{ marginBottom: "env(safe-area-inset-bottom)" }}
-      >
+      <div className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-between rounded-full px-3 py-2 shadow-lg md:hidden" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
         <div className="no-scrollbar flex gap-1 overflow-x-auto pr-2">
           {["Все", ...CATEGORIES].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setActiveCategory(cat);
-                document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium ${
-                activeCategory === cat ? "bg-[#1D1D1F] text-white" : "text-[#1D1D1F]"
-              }`}
-            >
+            <button key={cat} type="button" onClick={() => { setActiveCategory(cat); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium ${activeCategory === cat ? "bg-[#1D1D1F] text-white" : "text-[#1D1D1F]"}`}>
               {cat}
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })}
-          className="shrink-0 rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-medium text-white"
-        >
+        <button type="button" onClick={() => setBuyModal({ title: "Консультация", color: "", storage: "", price: 0 })} className="shrink-0 rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-medium text-white">
           Чат
         </button>
       </div>
 
       <AnimatePresence>
         {buyModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setBuyModal(null)}
-            className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-          >
-            <motion.div
-              initial={{ y: 80, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 80, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-t-[28px] bg-white p-6 shadow-2xl sm:rounded-[28px]"
-            >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setBuyModal(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+            <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-t-[28px] bg-white p-6 shadow-2xl sm:rounded-[28px]">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-xs font-medium uppercase tracking-wider text-[#86868B]">Оформление в 1 клик</span>
                   <h3 className="mt-1 text-xl font-semibold">{buyModal.title}</h3>
-                  {(buyModal.color || buyModal.storage) && (
-                    <p className="mt-1 text-sm text-[#86868B]">
-                      {[buyModal.color, buyModal.storage].filter(Boolean).join(" • ")}
-                    </p>
-                  )}
-                  {buyModal.price > 0 && (
-                    <p className="mt-2 text-2xl font-semibold">{formatPrice(buyModal.price)} ₽</p>
-                  )}
+                  {(buyModal.color || buyModal.storage) && <p className="mt-1 text-sm text-[#86868B]">{[buyModal.color, buyModal.storage].filter(Boolean).join(" • ")}</p>}
+                  {buyModal.price > 0 && <p className="mt-2 text-2xl font-semibold">{formatPrice(buyModal.price)} ₽</p>}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setBuyModal(null)}
-                  className="rounded-full bg-[#F5F5F7] p-2 text-[#86868B] hover:text-[#1D1D1F]"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+                <button type="button" onClick={() => setBuyModal(null)} className="rounded-full bg-[#F5F5F7] p-2 text-[#86868B] hover:text-[#1D1D1F]"><X className="h-5 w-5" /></button>
               </div>
-              <p className="mt-4 text-sm text-[#86868B]">
-                Выберите удобный мессенджер — модель и параметры подставятся в сообщение автоматически:
-              </p>
+              <p className="mt-4 text-sm text-[#86868B]">Выберите удобный мессенджер — модель и параметры подставятся в сообщение автоматически:</p>
               <div className="mt-5 grid gap-3">
-                <a
-                  href={buildOrderLinks(buyModal).tg}
-                  target="_blank"
-                  rel="noreferrer"
-className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0071E3] text-sm font-semibold text-white transition hover:bg-[#0077ED]"
->
-
-Написать в Telegram
-
-
-
-Написать в WhatsApp
-
-
-</motion.div>
-</motion.div>
-)}
-
-
-);
+                <a href={buildOrderLinks(buyModal).tg} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0071E3] text-sm font-semibold text-white transition hover:bg-[#0077ED]"><Send className="h-4 w-4" />Написать в Telegram</a>
+                <a href={buildOrderLinks(buyModal).wa} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] text-sm font-semibold text-white transition hover:opacity-90"><MessageCircle className="h-4 w-4" />Написать в WhatsApp</a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
+
 function ProductCard({ product, onBuy }) {
-const colors = Array.isArray(product.colors) ? product.colors : [];
-const storages = Array.isArray(product.storages) ? product.storages : [];
-const [selectedColorIdx, setSelectedColorIdx] = useState(0);
-const [selectedStorageIdx, setSelectedStorageIdx] = useState(0);
-const activeColor = colors[selectedColorIdx] || null;
-const activeStorage = storages[selectedStorageIdx] || null;
-const finalPrice =
-Number(product.base_price || 0) +
-Number(activeColor?.delta || 0) +
-Number(activeStorage?.delta || 0);
-const badge = STATUS_BADGES[product.stock_status] || STATUS_BADGES.in_stock;
-return (
-<motion.article
-initial={{ opacity: 0, y: 20 }}
-whileInView={{ opacity: 1, y: 0 }}
-viewport={{ once: true }}
-className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-6 transition hover:shadow-md"
->
+  const colors = Array.isArray(product.colors) ? product.colors : [];
+  const storages = Array.isArray(product.storages) ? product.storages : [];
+  const [selectedColorIdx, setSelectedColorIdx] = useState(0);
+  const [selectedStorageIdx, setSelectedStorageIdx] = useState(0);
+  const activeColor = colors[selectedColorIdx] || null;
+  const activeStorage = storages[selectedStorageIdx] || null;
+  const finalPrice = Number(product.base_price || 0) + Number(activeColor?.delta || 0) + Number(activeStorage?.delta || 0);
+  const badge = STATUS_BADGES[product.stock_status] || STATUS_BADGES.in_stock;
 
-
-{product.category}
-<span className={rounded-full px-2.5 py-1 text-[11px] font-medium ${badge.cls}}>{badge.label}
-
-
-{product.image_url ? (
-
-) : (
-
-)}
-
-{product.title}
-{product.show_description && product.description && (
-{product.description}
-)}
-{colors.length > 0 && (
-
-
-Цвет: {activeColor?.name}
-
-
-{colors.map((c, idx) => (
-<button
-key={${c.name}-${idx}}
-type="button"
-onClick={() => setSelectedColorIdx(idx)}
-className={h-7 w-7 rounded-full border transition ${ selectedColorIdx === idx ? "scale-110 ring-2 ring-[#0071E3] ring-offset-2" : "border-black/15" }}
-style={{ backgroundColor: c.hex || "#1D1D1F" }}
-title={c.name}
-/>
-))}
-
-
-)}
-{storages.length > 0 && (
-
-Память:
-
-{storages.map((s, idx) => (
-<button
-key={${s.size}-${idx}}
-type="button"
-onClick={() => setSelectedStorageIdx(idx)}
-className={rounded-xl px-3 py-1.5 text-xs font-medium transition ${ selectedStorageIdx === idx ? "bg-[#1D1D1F] text-white" : "bg-white text-[#1D1D1F] hover:bg-black/5" }}
->
-{s.size}
-
-))}
-
-
-)}
-
-
-
-Цена
-{formatPrice(finalPrice)} ₽
-<button
-type="button"
-onClick={() =>
-onBuy({
-title: product.title,
-color: activeColor?.name || "",
-storage: activeStorage?.size || "",
-price: finalPrice,
-})
-}
-className="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ED]"
->
-{product.stock_status === "out_of_stock" ? "Уточнить" : "Купить"}
-
-
-</motion.article>
-);
+  return (
+    <motion.article initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-6 transition hover:shadow-md">
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-[#86868B]">{product.category}</span>
+          <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${badge.cls}`}>{badge.label}</span>
+        </div>
+        <div className="my-5 flex h-48 items-center justify-center rounded-2xl bg-white p-4">
+          {product.image_url ? <img src={product.image_url} alt={product.title} className="max-h-full max-w-full object-contain" loading="lazy" /> : <Smartphone className="h-14 w-14 text-black/15" />}
+        </div>
+        <h3 className="text-xl font-semibold tracking-tight">{product.title}</h3>
+        {product.show_description && product.description && <p className="mt-2 text-xs leading-relaxed text-[#86868B] sm:text-sm">{product.description}</p>}
+        {colors.length > 0 && (
+          <div className="mt-4">
+            <span className="text-xs text-[#86868B]">Цвет: <strong className="font-medium text-[#1D1D1F]">{activeColor?.name}</strong></span>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {colors.map((c, idx) => (
+                <button key={`${c.name}-${idx}`} type="button" onClick={() => setSelectedColorIdx(idx)} className={`h-7 w-7 rounded-full border transition ${selectedColorIdx === idx ? "scale-110 ring-2 ring-[#0071E3] ring-offset-2" : "border-black/15"}`} style={{ backgroundColor: c.hex || "#1D1D1F" }} title={c.name} />
+              ))}
+            </div>
+          </div>
+        )}
+        {storages.length > 0 && (
+          <div className="mt-4">
+            <span className="text-xs text-[#86868B]">Память:</span>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {storages.map((s, idx) => (
+                <button key={`${s.size}-${idx}`} type="button" onClick={() => setSelectedStorageIdx(idx)} className={`rounded-xl px-3 py-1.5 text-xs font-medium transition ${selectedStorageIdx === idx ? "bg-[#1D1D1F] text-white" : "bg-white text-[#1D1D1F] hover:bg-black/5"}`}>
+                  {s.size}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-black/5 pt-4">
+        <div>
+          <span className="text-xs text-[#86868B]">Цена</span>
+          <p className="text-xl font-semibold">{formatPrice(finalPrice)} ₽</p>
+        </div>
+        <button type="button" onClick={() => onBuy({ title: product.title, color: activeColor?.name || "", storage: activeStorage?.size || "", price: finalPrice })} className="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0077ED]">
+          {product.stock_status === "out_of_stock" ? "Уточнить" : "Купить"}
+        </button>
+      </div>
+    </motion.article>
+  );
 }
